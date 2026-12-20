@@ -1,19 +1,140 @@
-% curl -s http://136.71.2.216:6011/static/js/preview.js
-(function(){
-  var el = document.getElementById('preview'), raw = document.getElementById('form-data');
-  if (!el || !raw) return;
-  var FRAMING = 'iframe,frame,object,embed,frameset,portal';
-  function sweep(root){
-    var n = root.querySelectorAll(FRAMING);
-    for (var i = 0; i < n.length; i++) n[i].remove();
-    var all = root.querySelectorAll('*');
-    for (var j = 0; j < all.length; j++) if (all[j].shadowRoot) sweep(all[j].shadowRoot);
-  }
-  var tpl = document.createElement('template');
-  tpl.innerHTML = JSON.parse(raw.textContent);
-  var strip = tpl.content.querySelectorAll('svg > script');
-  for (var k = 0; k < strip.length; k++) strip[k].remove();
-  el.innerHTML = tpl.innerHTML;
-  sweep(el);
-  try { new MutationObserver(function(){ sweep(el); }).observe(el, { childList: true, subtree: true }); } catch (_) {}
-})();
+
+========== BANNER ==========
+[len=806 bytes]
+----------------------------------------------
+
+=== SILICON WRAPPED 2026 // 081916 EDITION ===
+Top Artist: Lonny Breaux (wya bruh) | Top Track: Bend Ya
+Minutes Oscillated: 38 min 19 sec (mostly watching a staircase get built)
+DMR Audio Guard: ACTIVE (I got twoooo versions)
+Decrypt WRAPPED_CT (associated data: FLAG) to recover your session secret, then SUBMIT <secret> for the flag.
+----------------------------------------------
+
+
+HELPER_DATA=458971aad6e864ea4eeb4f5cc580c7f4183901586e1c94baf5bed59a
+WRAPPED_NONCE=764d6a56f27bbfc393c6efc7e641d517
+WRAPPED_CT=ee2f82ddc336d13b918675fccea1261f6e3fb6b0c837dcb3ebc0878911ef4480
+WRAPPED_TAG=a344015069750f1dbd20d110e383dd98
+EQ=0000
+BUDGET=35000
+PROBE_BUDGET=50
+Commands: WRAPPED | EQ <hex> | PLAY <nonce_hex> | SHUFFLE <count> | PROBE | SUBMIT <secret> | QUIT
+
+
+>>> SEND: WRAPPED
+
+========== RESP WRAPPED ==========
+[len=274 bytes]
+HELPER_DATA=458971aad6e864ea4eeb4f5cc580c7f4183901586e1c94baf5bed59a
+WRAPPED_NONCE=764d6a56f27bbfc393c6efc7e641d517
+WRAPPED_CT=ee2f82ddc336d13b918675fccea1261f6e3fb6b0c837dcb3ebc0878911ef4480
+WRAPPED_TAG=a344015069750f1dbd20d110e383dd98
+EQ=0000
+BUDGET=35000
+PROBE_BUDGET=50
+
+
+>>> SEND: HELP
+
+========== RESP HELP ==========
+[len=20 bytes]
+ERR unknown command
+
+
+>>> SEND: EQ 0000
+
+========== RESP EQ ==========
+[len=11 bytes]
+EQ_OK 0000
+
+
+>>> SEND: PLAY 101112131415161718191a1b1c1d1e1f
+
+========== RESP PLAY ==========
+[len=72 bytes]
+VALID 101112131415161718191a1b1c1d1e1f 33d72a04c6c527989522f5b85279fc71
+
+
+>>> SEND: PLAY 00000000000000000000000000000000
+
+========== RESP PLAY ==========
+[len=72 bytes]
+VALID 00000000000000000000000000000000 5d8457a151143976e2edad8af1f1ca94
+
+
+>>> SEND: PROBE
+
+========== RESP PROBE ==========
+[len=1642 bytes]
+PROBE_SR_B64 UEsDBBQAAAAIABcWlF2Qr3xMBAAAAAIAAAAHAAAAdmVyc2lvbjPiAgBQSwMEFAAAAAgAFxaUXeOvIxUHAQAAtwIAAAgAAABtZXRhZGF0YV2PTW6DMBBG9z4FF2jEjPldeN3eIYoQGAdZcTEyDqpy+qZ4vJjueE+M9b3r4vw0upvY7RL8ozhM2K1fVXmpLyjEdTaH1aaAm9DjFp/B3K0zyvnF6g8Q0cfRFVvwk9mVBLGP35szYYxGQfH59RLP1cbdvoyqxPkXKO0e6RPV3a7DqKM9TDJShXUeygTVCZCgPgETNCfIBK0K/v2IzmddZrrsM9MxlFnQAwBZ5ImYRU1CZtGQqLJoSdR/Yg7ebyQatU/+Z4gwvHvzNmiZpYXQMZt39szSWCyZpcUIzNJsRGZpO0pmKQArZjuyNbM9Wd4GFIf/4qgOeR1QHvI8oD7J+4ACJQ+EWvwCUEsDBBQAAAAIABcWlF3TemGJjwIAAABLAAAJAAAAbG9naWMtMS0x7cNPCoZEAIfhwZW4cjEHEM+gd/APHsETuPhWLmWgoKCgoKSgoMCgoKDAhZ5GPIZLW//e2cwB5oHnS2vMl0FTTnSDLWfY6YF7nPTIH7l6nb7wxjeO3RfBH170iQfPWOudK7R641xar9ElFmji2HwdPOVEN9hyhp0euMdJj/yRq9fpC29849h9FfzhRZ948Iy13rlCqzfOpfUaXWKBJo7Nt8FTTnSDLWfY6YF7nPTIH7l6nb7wxjeO3TfBH170iQfPWOudK7R641xar9ElFmji2HwfPOVEN9hyhp0euMdJj/yRq9fpC29849h9F/zhRZ948Iy13rlCqzfOpfUaXWKBJo7Nj8FTTnSDLWfY6YF7nPTIH7l6nb7wxjeO3Q/BH170iQfPWOudK7R641xar9ElFmji2PwcPOVEN9hyhp0euMdJj/yRq9fpC29849j9FPzhRZ948Iy13rlCqzfOpfUaXWKBJo7Nr8FTTnSDLWfY6YF7nPTIH7l6nb7wxjeO3S/BH170iQfPWOudK7R641xar9ElFmji2PwePOVEN9hyhp0euMdJj/yRq9fpC29849j9FvzhRZ948Iy13rlCqzfOpfUaXWKBJo7NH8FTTnSDLWfY6YF7nPTIH7l6nb7wxjeO3Rb84UWfePCMtd65Qqs3zqX1Gl1igSaOzV/BU050gy1n2OmBe5z0yB+5ep2+8MY3jt2fwR9e9IkHz1jrnSu0euNcWq/RJRZo4tj8EzzlRDfYcoadHrjHSY/8kavX6QtvfOPY/R384UWfePCMtd65Qqs3zqX1Gl1igSaOzX/BU050gy1n2OmBe5z0yB+5ep2+8MY3jt2/wR9e9IkHz1jrnSu0euNcWq/RJRZo4tj8D1BLAQIUAxQAAAAIABcWlF2Qr3xMBAAAAAIAAAAHAAAAAAAAAAAAAACAAQAAAAB2ZXJzaW9uUEsBAhQDFAAAAAgAFxaUXeOvIxUHAQAAtwIAAAgAAAAAAAAAAAAAAIABKQAAAG1ldGFkYXRhUEsBAhQDFAAAAAgAFxaUXdN6YYmPAgAAAEsAAAkAAAAAAAAAAAAAAIABVgEAAGxvZ2ljLTEtMVBLBQYAAAAAAwADAKIAAAAMBAAAAAA=
+
+
+>>> SEND: EQ ffff
+
+========== RESP EQ ==========
+[len=11 bytes]
+EQ_OK ffff
+
+
+>>> SEND: PLAY 101112131415161718191a1b1c1d1e1f
+
+========== RESP PLAY ==========
+[len=72 bytes]
+VALID 101112131415161718191a1b1c1d1e1f 33d72a04c6c527989522f5b85279fc71
+
+
+>>> SEND: PROBE
+
+========== RESP PROBE ==========
+[len=1758 bytes]
+PROBE_SR_B64 UEsDBBQAAAAIABwWlF2Qr3xMBAAAAAIAAAAHAAAAdmVyc2lvbjPiAgBQSwMEFAAAAAgAHBaUXeOvIxUHAQAAtwIAAAgAAABtZXRhZGF0YV2PTW6DMBBG9z4FF2jEjPldeN3eIYoQGAdZcTEyDqpy+qZ4vJjueE+M9b3r4vw0upvY7RL8ozhM2K1fVXmpLyjEdTaH1aaAm9DjFp/B3K0zyvnF6g8Q0cfRFVvwk9mVBLGP35szYYxGQfH59RLP1cbdvoyqxPkXKO0e6RPV3a7DqKM9TDJShXUeygTVCZCgPgETNCfIBK0K/v2IzmddZrrsM9MxlFnQAwBZ5ImYRU1CZtGQqLJoSdR/Yg7ebyQatU/+Z4gwvHvzNmiZpYXQMZt39szSWCyZpcUIzNJsRGZpO0pmKQArZjuyNbM9Wd4GFIf/4qgOeR1QHvI8oD7J+4ACJQ+EWvwCUEsDBBQAAAAIABwWlF1BZ8Rf5gIAAABLAAAJAAAAbG9naWMtMS0x7cwtkqxWAIbhUyiKGO4MKjEUMrGwhYSfQmTmVqKwNwKBQlKnKncFmZkVkB0gYBfJCgg7SCSyY9p8L4bqNi2OeOzzNTLm6yk+eSqHggIoVU0VtKqhTnwcWLXCBhfHsb+fttOgFpiph0xNlEKkRgpFdGBUAjEYxzE/neaTp3IoKIBS1VRBqxrqxMeBVStscHEc++NpOw1qgZl6yNREKURqpFBEB0YlEIO53eerew7nIXxzmk+eyqGgAEpVUwWtaqgTHwdWrbDBxXFscNpOg1pgph4yNVEKkRopFNGBUQnEYG73+eqew3kIfz+f5ZOncigogFLVVEGrGurE+4FVK2xwcRz712k7DWqBmXrI1EQpRGqkUDwfGJVADOZ2r1f3HM5DeD/NJ0/lUFAApaqpglY11In3A6tW2ODiOPbttJ0GtcBMPWRqohQiNVIong+MSiAGc7vXq3sO5yH8eppPnsqhoABKVVMFrWqoE+8HVq2wwcVx7C+n7TSoBWbqIVMTpRCpkULxfGBUAjGY271e3XM4D+G703zyVA4FBVCqmipoVUOdeD+waoUNLo5jvz1tp0EtMFMPmZoohUiNFIrnA6MSiMHc7vXqnsN5CNvTWT55KoeCAihVTRW0qqFOvB1YtcIGF8ex/5y206AWmKmHTE2UQqRGCsXTgVEJxGBu93J1z+E8hD9P88lTORQUQKlqqqBVDXXi7cCqFTa4OI4dT9tpUAvM1EOmJkohUiOF4unAqARiMLd7ubrncB7Cb6f55KkcCgqgVDVV0KqGOvF2YNUKG1wcx345badBLTBTD5maKIVIjRSKpwOjEojB3O7l6p7DeQg/nOaTp3IoKIBS1VRBqxrqxNuBVStscHEc+/1pOw1qgZl6yNREKURqpFA8HRiVQAzmdi9X9xzOQ/jv01k+eSqHggIoVU0VtKqhTvxxYNUKG1wcx/572k6DWmCmHjI1UQqRGikUnw6MSiAGc7ufr+45nIfwP1BLAQIUAxQAAAAIABwWlF2Qr3xMBAAAAAIAAAAHAAAAAAAAAAAAAACAAQAAAAB2ZXJzaW9uUEsBAhQDFAAAAAgAHBaUXeOvIxUHAQAAtwIAAAgAAAAAAAAAAAAAAIABKQAAAG1ldGFkYXRhUEsBAhQDFAAAAAgAHBaUXUFnxF/mAgAAAEsAAAkAAAAAAAAAAAAAAIABVgEAAGxvZ2ljLTEtMVBLBQYAAAAAAwADAKIAAABjBAAAAAA=
+
+
+>>> SEND: EQ 0001
+
+========== RESP EQ ==========
+[len=11 bytes]
+EQ_OK 0001
+
+
+>>> SEND: PLAY 101112131415161718191a1b1c1d1e1f
+
+========== RESP PLAY ==========
+[len=72 bytes]
+VALID 101112131415161718191a1b1c1d1e1f 33d72a04c6c527989522f5b85279fc71
+
+
+>>> SEND: EQ 8000
+
+========== RESP EQ ==========
+[len=11 bytes]
+EQ_OK 8000
+
+
+>>> SEND: PLAY 101112131415161718191a1b1c1d1e1f
+
+========== RESP PLAY ==========
+[len=72 bytes]
+VALID 101112131415161718191a1b1c1d1e1f 33d72a04c6c527989522f5b85279fc71
+
+
+>>> SEND: SHUFFLE 5
+
+========== RESP SHUFFLE ==========
+[len=398 bytes]
+VALID ebb4a57eb6d89580443be4c83bdaed53 dfba1cdfeb7c82fa24a5f97fcd8f2afd
+VALID cb5499500445e7d9f9a843a555457246 b6322682a553acfc8e0e057771956f21
+VALID 001ec3b6e951dea57d64747f319424d8 2ba5aa14803a4141b6f61b1b18604d76
+VALID 4ddfc90650084a12817f16b4145ceca0 bb9baf0483f7616a08da35b33417922b
+VALID d1dcf9ffa578c0752116acc0e18fb13b 9dedc1b6b6442488edcf8e040012d874
+STATS valid=5 fault=0 remaining=34990
+
+
+>>> SEND: QUIT
+
+========== RESP QUIT ==========
+[len=46 bytes]
+BYE (she wanted me to accept her on Facebook)
+
+
+[done] 全ログは recon_log.txt
